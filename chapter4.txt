@@ -1,0 +1,301 @@
+CHAPTER FOUR
+SYSTEM IMPLEMENTATION
+
+This chapter presents the step-by-step implementation of the Predictive Analytics System for ICU Admission. It explains the technologies used, the system modules, backend architecture, machine-learning model integration, data flow, API development, user interface implementation, and how all components interact to form a functional system. The system was implemented using Python (Flask) for the machine-learning layer, Node.js (Express) for the middleware/API gateway, and React.js for the client-side interface.
+
+4.1 Overview of the System Implementation
+
+The system implementation follows a three-tier architecture:
+
+Tier 1 – Machine Learning Layer (Python/Flask)
+Handles dataset creation, preprocessing, model training, prediction API.
+
+Tier 2 – Application Backend (Node.js/Express)
+Manages input validation, prediction forwarding, history storage, and API endpoints.
+
+Tier 3 – Frontend Interface (React.js)
+Enables users to input patient vitals, receive predictions, and view prediction history.
+
+This layered approach ensures modularity, scalability, and ease of maintenance.
+
+4.2 Machine Learning Model Implementation (Python Backend)
+4.2.1 Dataset Preparation
+
+A synthetic medical dataset was generated using generate_dataset.py. The dataset includes clinically relevant attributes such as:
+
+Age
+
+Gender
+
+Heart Rate
+
+Systolic Blood Pressure
+
+Diastolic Blood Pressure
+
+Respiratory Rate
+
+Blood Oxygen Saturation
+
+Body Temperature
+
+White Blood Cell Count
+
+C-Reactive Protein (CRP)
+
+Number of Comorbidities
+
+ICU_Admission (target variable)
+
+This dataset simulates real hospital triage data consistent with global clinical practice.
+
+4.2.2 Model Training
+
+A Random Forest Classifier was implemented in train_model.py.
+The following actions were carried out:
+
+Loading dataset
+
+Selecting features
+
+Splitting data (train/test)
+
+Training the model
+
+Evaluating accuracy and ROC-AUC
+
+Saving trained model as icu_rf_model.pkl
+
+Saving ordered feature list as features.pkl
+
+The Random Forest model was chosen because:
+
+It handles nonlinear interactions
+
+Performs well with medical datasets
+
+Reduces overfitting
+
+Provides high predictive accuracy
+
+The trained model achieves probability-based ICU admission prediction.
+
+4.2.3 Flask Prediction API
+
+The Flask API (predict_api.py) loads the saved model and exposes a /predict endpoint.
+
+Key responsibilities include:
+
+Accepting JSON patient data
+
+Reconstructing input features
+
+Generating prediction + risk probability
+
+Returning a structured clinical response
+
+Example output:
+
+{
+  "icu_admission": 1,
+  "probability": 0.87,
+  "message": "ICU admission likely"
+}
+
+
+The Flask API forms the core predictive engine of the system.
+
+4.3 Node.js Backend (Middleware Layer)
+4.3.1 Purpose of Node Layer
+
+Node.js acts as the business logic layer between Flask and the React frontend. Its responsibilities include:
+
+Forwarding patient data to Python model
+
+Returning prediction response to frontend
+
+Storing prediction results in history.json
+
+Providing REST endpoints for:
+
+Adding prediction records
+
+Fetching history
+
+Deleting history entries
+
+This creates a persistent audit trail of all predictions.
+
+4.3.2 Node.js API Endpoints
+
+Three major endpoints were implemented:
+
+1. /api/predict (POST)
+
+Accepts patient vitals
+
+Sends data to Flask /predict
+
+Saves prediction to history
+
+Returns full response
+
+2. /api/history (GET)
+
+Returns all past predictions.
+
+3. /api/history/:id (DELETE)
+
+Deletes a specific prediction entry from history.
+
+All history data is persisted in:
+
+node_backend/data/history.json
+
+
+This forms a lightweight database for prediction tracking.
+
+4.4 Frontend Implementation (React.js)
+4.4.1 ICU Prediction Input Form
+
+A patient input form was developed to collect:
+
+Age
+
+Gender
+
+Vital signs
+
+Blood markers
+
+Comorbidity count
+
+Upon submission:
+
+Data is sent to Node backend.
+
+The model returns ICU prediction and probability.
+
+The interface displays results in real time.
+
+4.4.2 Displaying Prediction Results
+
+Result includes:
+
+Prediction message (likely/unlikely)
+
+Probability score
+
+Raw JSON output (for debugging/validation)
+
+The React UI is optimized for clarity and usability.
+
+4.4.3 History Page Implementation
+
+A separate React component (History.jsx) displays:
+
+All past predictions
+
+Timestamp
+
+Model output
+
+A delete button for each record
+
+It communicates with Node APIs:
+
+GET /api/history
+
+DELETE /api/history/:id
+
+This provides transparency and clinical documentation.
+
+4.5 System Workflow
+
+Below is a step-by-step flow of how the system functions:
+
+Step 1: User enters patient data
+
+React form captures clinical parameters.
+
+Step 2: React sends POST request to Node.js
+
+POST /api/predict
+
+Step 3: Node.js forwards request to Flask API
+
+Form data → JSON → http://127.0.0.1:5000/predict
+
+Step 4: Python model predicts ICU admission
+
+Random Forest outputs:
+
+ICU admission (0 or 1)
+
+Probability score
+
+Message
+
+Step 5: Node.js stores history
+
+The prediction is appended to history.json.
+
+Step 6: Response goes back to React
+
+React displays prediction instantly.
+
+Step 7: User can view history or delete entries
+
+React ↔ Node.js database-like file.
+
+4.6 Technologies Used
+Layer	Technology	Purpose
+Machine Learning	Python, Pandas, Scikit-learn, Flask	Model training & prediction API
+Backend	Node.js, Express	Prediction routing & history storage
+Frontend	React.js	User interface & visualization
+Storage	JSON File	History persistence
+Tools	Postman, HTTPie	API Testing
+4.7 System Requirements
+Backend Requirements
+
+Python 3.8+
+
+Node.js 16+
+
+npm package manager
+
+Required libraries (pip install, npm install)
+
+Frontend Requirements
+
+Modern browser (Chrome preferred)
+
+Node.js for local development
+
+4.8 Challenges Encountered During Implementation
+1. Ensuring consistent feature order
+
+The ML model requires features in the exact order used during training.
+
+2. Communication between Node and Flask
+
+Network inconsistencies can cause JSON parsing errors.
+Solution: Explicit Content-Type: application/json.
+
+3. Managing history persistence
+
+Using a JSON file required careful file writing to avoid corruption.
+
+4. Cross-Origin Resource Sharing (CORS)
+
+Solved using:
+
+flask_cors on Python side
+
+app.use(cors()) on Node side
+
+4.9 Summary
+
+This chapter described the complete implementation of the ICU Predictive Analytics System. The integration of machine learning (Python), middleware routing (Node.js), and interactive user interface (React.js) results in a functional, real-time predictive system capable of supporting clinical decision-making. The modular design ensures that the system is scalable, maintainable, and easy to extend for future improvements.
+
+If you want, I can generate:
