@@ -1,0 +1,136 @@
+{
+  "predictions": [
+    {
+      "id": "3d45546f-bd3e-48cd-b489-602408dc6130",
+      "timestamp": "2025-12-01T12:54:13.291324",
+      "input_data": {
+        "age": "72",
+        "gender": 1,
+        "heart_rate": "145",
+        "bp_sys": "185",
+        "bp_dia": "110",
+        "respiratory_rate": "38",
+        "oxygen_saturation": "82",
+        "temperature": "39.8",
+        "wbc": "22.5",
+        "crp": "245",
+        "comorbidities": 3
+      },
+      "prediction": 1,
+      "probability": 1.0,
+      "risk_level": "HIGH",
+      "severity": "critical",
+      "message": "ICU admission recommended"
+    },
+    {
+      "id": "dbbdd8fe-0446-4389-872e-7561e6670cde",
+      "timestamp": "2025-12-01T12:56:24.621118",
+      "input_data": {
+        "age": "28",
+        "gender": 1,
+        "heart_rate": "72",
+        "bp_sys": "118",
+        "bp_dia": "76",
+        "respiratory_rate": "16",
+        "oxygen_saturation": "99",
+        "temperature": "36.8",
+        "wbc": "6.8",
+        "crp": "4",
+        "comorbidities": 0
+      },
+      "prediction": 0,
+      "probability": 0.0,
+      "risk_level": "LOW",
+      "severity": "stable",
+      "message": "Regular monitoring recommended"
+    },
+    {
+      "id": "1cf285dd-4dff-4200-94a4-575854e57c0b",
+      "timestamp": "2025-12-01T12:58:15.730812",
+      "input_data": {
+        "age": "68",
+        "gender": 1,
+        "heart_rate": "155",
+        "bp_sys": "75",
+        "bp_dia": "45",
+        "respiratory_rate": "42",
+        "oxygen_saturation": "74",
+        "temperature": "40.2",
+        "wbc": "28.3",
+        "crp": "320",
+        "comorbidities": 3
+      },
+      "prediction": 1,
+      "probability": 0.94,
+      "risk_level": "HIGH",
+      "severity": "critical",
+      "message": "ICU admission recommended"
+    },
+    {
+      "id": "7dae94bb-25d7-4c4e-94a0-6247062a69c8",
+      "timestamp": "2025-12-01T13:00:47.861485",
+      "input_data": {
+        "age": "78",
+        "gender": 0,
+        "heart_rate": "155",
+        "bp_sys": "75",
+        "bp_dia": "45",
+        "respiratory_rate": "42",
+        "oxygen_saturation": "74",
+        "temperature": "40.2",
+        "wbc": "28.3",
+        "crp": "320",
+        "comorbidities": 3
+      },
+      "prediction": 1,
+      "probability": 0.94,
+      "risk_level": "HIGH",
+      "severity": "critical",
+      "message": "ICU admission recommended"
+    },
+    {
+      "id": "afd89c4e-b84e-4ae3-be21-d89c8f869eb1",
+      "timestamp": "2025-12-01T13:12:09.474834",
+      "input_data": {
+        "age": "72",
+        "gender": 0,
+        "heart_rate": "145",
+        "bp_sys": "185",
+        "bp_dia": "110",
+        "respiratory_rate": "38",
+        "oxygen_saturation": "82",
+        "temperature": "39.5",
+        "wbc": "22.5",
+        "crp": "245",
+        "comorbidities": 3
+      },
+      "prediction": 1,
+      "probability": 1.0,
+      "risk_level": "HIGH",
+      "severity": "critical",
+      "message": "ICU admission recommended"
+    },
+    {
+      "id": "6b6d953f-ce2d-4ad9-85df-4b205e0509ca",
+      "timestamp": "2025-12-01T13:22:38.693676",
+      "input_data": {
+        "age": "68",
+        "gender": 1,
+        "heart_rate": "155",
+        "bp_sys": "75",
+        "bp_dia": "45",
+        "respiratory_rate": "42",
+        "oxygen_saturation": "74",
+        "temperature": "40.2",
+        "wbc": "28.2",
+        "crp": "320",
+        "comorbidities": 3
+      },
+      "prediction": 1,
+      "probability": 0.94,
+      "risk_level": "HIGH",
+      "severity": "critical",
+      "message": "ICU admission recommended"
+    }
+  ]
+}
